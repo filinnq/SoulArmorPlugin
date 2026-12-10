@@ -83,7 +83,7 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
         return item;
     }
 
-    private ItemStack createSoulArmor(Material material) {
+     private ItemStack createSoulArmor(Material material) {
         String name = switch (material) {
             case NETHERITE_HELMET -> "Шлем души";
             case NETHERITE_CHESTPLATE -> "Нагрудник души";
@@ -98,6 +98,14 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
             case NETHERITE_LEGGINGS -> EquipmentSlotGroup.LEGS;
             case NETHERITE_BOOTS -> EquipmentSlotGroup.FEET;
             default -> EquipmentSlotGroup.ARMOR;
+        };
+
+        double armorPoints = switch (material) {
+            case NETHERITE_HELMET -> 3.0;
+            case NETHERITE_CHESTPLATE -> 8.0;
+            case NETHERITE_LEGGINGS -> 6.0;
+            case NETHERITE_BOOTS -> 3.0;
+            default -> 0.0;
         };
 
         ItemStack item = new ItemStack(material);
@@ -118,19 +126,41 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
 
         meta.getPersistentDataContainer().set(armorTypeKey, PersistentDataType.STRING, "SOUL");
 
-        NamespacedKey hpKey = new NamespacedKey(this, "soul_hp_" + material.name().toLowerCase());
-        AttributeModifier healthModifier = new AttributeModifier(
-                hpKey,
+        String partKey = material.name().toLowerCase();
+
+        meta.addAttributeModifier(Attribute.ARMOR, new AttributeModifier(
+                new NamespacedKey(this, "soul_armor_" + partKey),
+                armorPoints,
+                AttributeModifier.Operation.ADD_NUMBER,
+                slotGroup
+        ));
+
+        meta.addAttributeModifier(Attribute.ARMOR_TOUGHNESS, new AttributeModifier(
+                new NamespacedKey(this, "soul_toughness_" + partKey),
+                3.0,
+                AttributeModifier.Operation.ADD_NUMBER,
+                slotGroup
+        ));
+
+        meta.addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, new AttributeModifier(
+                new NamespacedKey(this, "soul_kb_" + partKey),
+                0.1,
+                AttributeModifier.Operation.ADD_NUMBER,
+                slotGroup
+        ));
+
+        meta.addAttributeModifier(Attribute.MAX_HEALTH, new AttributeModifier(
+                new NamespacedKey(this, "soul_hp_" + partKey),
                 2.0,
                 AttributeModifier.Operation.ADD_NUMBER,
                 slotGroup
-        );
-        meta.addAttributeModifier(Attribute.MAX_HEALTH, healthModifier);
+        ));
 
         item.setItemMeta(meta);
         applyFourProtections(item);
         return item;
     }
+
     private void applyFourProtections(ItemStack item) {
         item.addUnsafeEnchantment(Enchantment.PROTECTION, 4);
         item.addUnsafeEnchantment(Enchantment.FIRE_PROTECTION, 4);
