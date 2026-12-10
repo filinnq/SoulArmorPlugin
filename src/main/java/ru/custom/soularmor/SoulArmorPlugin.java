@@ -83,7 +83,7 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
         return item;
     }
 
-     private ItemStack createSoulArmor(Material material) {
+        private ItemStack createSoulArmor(Material material) {
         String name = switch (material) {
             case NETHERITE_HELMET -> "Шлем души";
             case NETHERITE_CHESTPLATE -> "Нагрудник души";
