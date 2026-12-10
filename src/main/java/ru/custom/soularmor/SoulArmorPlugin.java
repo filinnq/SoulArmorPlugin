@@ -41,7 +41,6 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
     @Override
     public void onEnable() {
         this.armorTypeKey = new NamespacedKey(this, "custom_armor_type");
-
         Bukkit.getPluginManager().registerEvents(this, this);
 
         if (getCommand("giveskyarmor") != null) {
@@ -52,8 +51,7 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
             getCommand("givesoularmor").setExecutor(this);
             getCommand("givesoularmor").setTabCompleter(this);
         }
-
-        getLogger().info("SoulArmorPlugin успешно запущен!");
+        getLogger().info("SoulArmorPlugin enabled!");
     }
 
     private ItemStack createSkyArmor(Material material) {
@@ -74,14 +72,12 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
                 .decoration(TextDecoration.BOLD, true)
                 .decoration(TextDecoration.ITALIC, false));
 
-        List<Component> lore = List.of(
+        meta.lore(List.of(
                 Component.text("Реликвия небес", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false)
-        );
-        meta.lore(lore);
+        ));
 
         meta.getPersistentDataContainer().set(armorTypeKey, PersistentDataType.STRING, "SKY");
-
         item.setItemMeta(meta);
         applyFourProtections(item);
         return item;
@@ -113,13 +109,12 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
                 .decoration(TextDecoration.BOLD, true)
                 .decoration(TextDecoration.ITALIC, false));
 
-        List<Component> lore = List.of(
+        meta.lore(List.of(
                 Component.text("✦ Привязано к душе (не выпадает при смерти)", NamedTextColor.AQUA)
                         .decoration(TextDecoration.ITALIC, false),
                 Component.text("❤ +1 сердце при ношении", NamedTextColor.RED)
                         .decoration(TextDecoration.ITALIC, false)
-        );
-        meta.lore(lore);
+        ));
 
         meta.getPersistentDataContainer().set(armorTypeKey, PersistentDataType.STRING, "SOUL");
 
@@ -136,7 +131,6 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
         applyFourProtections(item);
         return item;
     }
-
     private void applyFourProtections(ItemStack item) {
         item.addUnsafeEnchantment(Enchantment.PROTECTION, 4);
         item.addUnsafeEnchantment(Enchantment.FIRE_PROTECTION, 4);
@@ -160,7 +154,6 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
     public void onPrepareCraft(PrepareItemCraftEvent event) {
         CraftingInventory inv = event.getInventory();
         ItemStack[] matrix = inv.getMatrix();
-
         if (matrix.length != 9) return;
 
         if (!isMaterial(matrix[0], Material.NETHERITE_INGOT) ||
@@ -170,9 +163,7 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
             return;
         }
 
-        if (!isMaterial(matrix[1], Material.NETHER_STAR)) {
-            return;
-        }
+        if (!isMaterial(matrix[1], Material.NETHER_STAR)) return;
 
         if (!isMaterial(matrix[3], Material.ENCHANTED_GOLDEN_APPLE) ||
             !isMaterial(matrix[5], Material.ENCHANTED_GOLDEN_APPLE) ||
@@ -181,9 +172,7 @@ public class SoulArmorPlugin extends JavaPlugin implements Listener, CommandExec
         }
 
         ItemStack center = matrix[4];
-        if (!isSkyArmor(center)) {
-            return;
-        }
+        if (!isSkyArmor(center)) return;
 
         Material centerType = center.getType();
         if (centerType == Material.NETHERITE_HELMET ||
