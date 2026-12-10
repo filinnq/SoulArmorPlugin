@@ -1,0 +1,21 @@
+name: SoulArmorPlugin
+version: 1.0.0
+main: ru.custom.soularmor.SoulArmorPlugin
+api-version: '26.1'
+authors: [CustomDev]
+description: Небесная броня и Броня души с кастомным крафтом
+
+commands:
+  giveskyarmor:
+    description: Выдать Небесную броню игроку
+    usage: /giveskyarmor <игрок> [all|helmet|chestplate|leggings|boots]
+    permission: soularmor.give
+  givesoularmor:
+    description: Выдать Броню души игроку
+    usage: /givesoularmor <игрок> [all|helmet|chestplate|leggings|boots]
+    permission: soularmor.give
+
+permissions:
+  soularmor.give:
+    description: Право на выдачу Небесной брони и Брони души
+    default: op
